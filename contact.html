@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="Completa tu pedido o consulta con AXS TIME. Envíos nacionales y retiro en tienda.">
+  <title>Contacto y pedidos | AXS TIME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <script src="products.js" defer></script>
+  <script src="contact.js" defer></script>
+</head>
+<body>
+  <div class="announcement">
+    <span>ESTILO QUE SE NOTA, PRECISIÓN QUE SE SIENTE</span>
+    <a href="index.html#catalogo">Volver al catálogo <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="site-header">
+    <div class="header-identity">
+      <a class="brand" href="index.html#inicio" aria-label="AXS TIME, inicio">
+        <img class="brand-logo" src="assets/axs-time-logo.png" alt="AXS TIME, Luxury & Precision">
+      </a>
+      <div class="hours-status" data-store-hours aria-live="polite">
+        <span class="hours-dot" data-hours-dot></span>
+        <span data-hours-message>Consultando horario local…</span>
+      </div>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Navegación principal">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#catalogo">Catálogo</a>
+      <a href="index.html#envios">Envíos</a>
+      <a href="contact.html" aria-current="page">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact-cta contact-page">
+      <div class="contact-glow"></div>
+      <div class="contact-layout contact-page-layout section-wrap">
+        <div class="contact-content reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> AXS TIME · ATENCIÓN AL CLIENTE</p>
+          <h1 class="contact-page-title">COMPLETA<br><span>TU PEDIDO.</span></h1>
+          <p>Déjanos tus datos y cuéntanos qué necesitas. Si ya tienes un pedido, podrás elegir cómo recibirlo y coordinarlo por WhatsApp.</p>
+
+          <aside class="order-summary" data-order-summary aria-live="polite">
+            <h2>RESUMEN DEL PEDIDO</h2>
+            <p class="order-summary-empty" data-order-empty>No agregaste productos todavía. Puedes enviar una consulta o volver al catálogo.</p>
+            <div class="order-summary-list" data-order-list></div>
+            <div class="order-summary-total" data-order-total hidden>
+              <span>Subtotal referencial</span>
+              <strong><span data-order-usd></span><br><span data-order-bs></span></strong>
+            </div>
+            <p class="order-summary-rate" data-order-rate hidden></p>
+          </aside>
+        </div>
+
+        <form class="contact-form reveal" data-contact-form>
+          <div class="contact-form-grid">
+            <label class="form-field" for="contact-name">Nombre completo
+              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required>
+            </label>
+            <label class="form-field" for="contact-email">Correo electrónico
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
+            </label>
+
+            <fieldset class="delivery-method form-field-wide">
+              <legend>¿Cómo quieres recibir tu pedido?</legend>
+              <label class="delivery-option">
+                <input type="radio" name="deliveryMethod" value="delivery" checked>
+                <span>Envío a domicilio</span>
+              </label>
+              <label class="delivery-option">
+                <input type="radio" name="deliveryMethod" value="pickup">
+                <span>Retiro en tienda</span>
+              </label>
+            </fieldset>
+
+            <div class="shipping-fields" data-shipping-fields>
+              <label class="form-field" for="contact-state">Estado
+                <select class="form-select" id="contact-state" name="state" required>
+                  <option value="" selected disabled>Selecciona tu estado</option>
+                  <option>Amazonas</option>
+                  <option>Anzoátegui</option>
+                  <option>Apure</option>
+                  <option>Aragua</option>
+                  <option>Barinas</option>
+                  <option>Bolívar</option>
+                  <option>Carabobo</option>
+                  <option>Cojedes</option>
+                  <option>Delta Amacuro</option>
+                  <option>Distrito Capital</option>
+                  <option>Dependencias Federales</option>
+                  <option>Falcón</option>
+                  <option>Guárico</option>
+                  <option>La Guaira</option>
+                  <option>Lara</option>
+                  <option>Mérida</option>
+                  <option>Miranda</option>
+                  <option>Monagas</option>
+                  <option>Nueva Esparta</option>
+                  <option>Portuguesa</option>
+                  <option>Sucre</option>
+                  <option>Táchira</option>
+                  <option>Trujillo</option>
+                  <option>Yaracuy</option>
+                  <option>Zulia</option>
+                </select>
+              </label>
+              <label class="form-field" for="contact-city">Ciudad o municipio
+                <input id="contact-city" name="city" type="text" autocomplete="address-level2" placeholder="Ciudad o municipio" required>
+              </label>
+              <label class="form-field" for="contact-address">Dirección de entrega
+                <textarea id="contact-address" name="address" rows="3" autocomplete="street-address" placeholder="Calle, edificio, casa y referencias" required></textarea>
+              </label>
+            </div>
+            <p class="pickup-note form-field-wide" data-pickup-note hidden>Coordinaremos por WhatsApp la ubicación y el horario para retirar tu pedido.</p>
+
+            <label class="form-field form-field-wide" for="contact-message"><span data-message-label>Notas para la tienda</span>
+              <textarea id="contact-message" name="message" rows="3" placeholder="Indicaciones adicionales o tu consulta"></textarea>
+            </label>
+          </div>
+          <button class="button button-light contact-submit" type="submit" data-submit-label>Enviar pedido por WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="contact-form-note" data-form-note>Al continuar, WhatsApp abrirá tu consulta para que la revises y la envíes. El sitio no almacena tus datos ni procesa pagos.</p>
+          <p class="contact-form-status" data-contact-status role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="contact-watermark">AXS</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html#inicio" aria-label="AXS TIME, volver al inicio">
+      <img class="brand-logo footer-logo" src="assets/axs-time-logo.png" alt="AXS TIME, Luxury & Precision">
+    </a>
+    <p>Define tu estilo, segundo a segundo.</p>
+    <div class="footer-links"><a href="index.html#catalogo">Catálogo</a><a href="index.html#envios">Envíos</a><a href="https://wa.me/584225015029" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+    <small>© <span data-year></span> AXS TIME · Precios y disponibilidad sujetos a confirmación.</small>
+  </footer>
+</body>
+</html>
