@@ -1,7 +1,56 @@
 const VENEZUELA_TIME_ZONE = "America/Caracas";
 const EXCHANGE_RATE_URL = "https://ve.dolarapi.com/v1/dolares/oficial";
+const THEME_STORAGE_KEY = "axs-time-theme";
 
 window.AXS_EXCHANGE_RATE = { rate: null, updatedAt: null, error: null };
+
+function applyTheme(theme, persist = false) {
+  const isLight = theme === "light";
+  if (isLight) {
+    document.documentElement.dataset.theme = "light";
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isLight ? "#ffffff" : "#09090a");
+
+  const toggle = document.querySelector("[data-theme-toggle]");
+  const label = document.querySelector("[data-theme-label]");
+  if (toggle) {
+    const nextAction = isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro";
+    toggle.setAttribute("aria-pressed", String(isLight));
+    toggle.setAttribute("aria-label", nextAction);
+    toggle.title = nextAction;
+  }
+  if (label) {
+    label.textContent = isLight ? "Oscuro" : "Claro";
+  }
+
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isLight ? "light" : "dark");
+    } catch (error) {
+      console.error("No se pudo guardar la preferencia de tema.", error);
+    }
+  }
+}
+
+function initThemeToggle() {
+  let savedTheme = "dark";
+  try {
+    if (localStorage.getItem(THEME_STORAGE_KEY) === "light") savedTheme = "light";
+  } catch {}
+  if (document.documentElement.dataset.theme === "light") savedTheme = "light";
+
+  applyTheme(savedTheme, false);
+
+  const toggle = document.querySelector("[data-theme-toggle]");
+  if (!toggle) return;
+  toggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(nextTheme, true);
+  });
+}
 
 function getZonedParts(date, timeZone) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -139,6 +188,7 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 
+initThemeToggle();
 updateStoreHours();
 window.setInterval(updateStoreHours, 60_000);
 renderRateStatus(window.AXS_EXCHANGE_RATE);
