@@ -98,18 +98,28 @@ function updateStoreHours() {
     const now = new Date();
     const caracasParts = getZonedParts(now, VENEZUELA_TIME_ZONE);
     const minutesSinceMidnight = caracasParts.hour * 60 + caracasParts.minute;
-    const opening = dateAtZonedTime(caracasParts, 6, VENEZUELA_TIME_ZONE);
-    const closing = dateAtZonedTime(caracasParts, 17, VENEZUELA_TIME_ZONE);
-    const isOpen = minutesSinceMidnight >= 360 && minutesSinceMidnight < 1020;
+    const weekday = new Date(Date.UTC(caracasParts.year, caracasParts.month - 1, caracasParts.day)).getUTCDay();
+    const openingMinutes = 9 * 60;
+    const closingMinutes = 17 * 60;
+    const isSunday = weekday === 0;
+    const isOpen = !isSunday && minutesSinceMidnight >= openingMinutes && minutesSinceMidnight < closingMinutes;
     let nextEvent;
     let eventLabel;
 
     if (isOpen) {
-      nextEvent = closing;
+      nextEvent = dateAtZonedTime(caracasParts, 17, VENEZUELA_TIME_ZONE);
       eventLabel = "Cierra";
     } else {
-      const nextOpeningParts = minutesSinceMidnight < 360 ? caracasParts : nextCalendarDay(caracasParts);
-      nextEvent = dateAtZonedTime(nextOpeningParts, 6, VENEZUELA_TIME_ZONE);
+      let daysUntilOpening = 0;
+      if (isSunday) daysUntilOpening = 1;
+      else if (minutesSinceMidnight >= openingMinutes) daysUntilOpening = weekday === 6 ? 2 : 1;
+
+      let nextOpeningParts = caracasParts;
+      for (let day = 0; day < daysUntilOpening; day += 1) {
+        nextOpeningParts = nextCalendarDay(nextOpeningParts);
+      }
+
+      nextEvent = dateAtZonedTime(nextOpeningParts, 9, VENEZUELA_TIME_ZONE);
       eventLabel = "Abre";
     }
 
@@ -124,13 +134,15 @@ function updateStoreHours() {
 
     status.classList.toggle("is-open", isOpen);
     status.classList.toggle("is-closed", !isOpen);
-    message.textContent = `${isOpen ? "Abierto" : "Cerrado"} · ${eventLabel} ${localEvent}`;
-    status.title = "Horario del negocio: todos los días, de 6:00 a. m. a 5:00 p. m. en Venezuela; mostrado en tu hora local.";
+    message.textContent = isSunday
+      ? `Cerrado · Solo pedidos · Abre ${localEvent}`
+      : `${isOpen ? "Abierto" : "Cerrado"} · ${eventLabel} ${localEvent}`;
+    status.title = "Horario: lunes a sábado, 9:00 a. m.–5:00 p. m. en Venezuela. Domingo: cerrado, solo recibimos pedidos. La próxima apertura o cierre se muestra en tu hora local.";
   } catch (error) {
     console.error("No se pudo calcular el horario local de AXS TIME.", error);
     status.classList.remove("is-open");
     status.classList.add("is-closed");
-    message.textContent = "Horario: 6:00 a. m.–5:00 p. m. (Venezuela)";
+    message.textContent = "Lun.–sáb. 9:00 a. m.–5:00 p. m.; dom. solo pedidos (Venezuela)";
   }
 }
 

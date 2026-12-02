@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "584225015029";
+const WHATSAPP_NUMBER = "584225015029"; // Número de WhatsApp de AXS TIME en formato internacional sin signos ni espacios
 const products = window.AXS_PRODUCTS;
 const formatterUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const formatterBs = new Intl.NumberFormat("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
