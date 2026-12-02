@@ -291,6 +291,7 @@ h1, h2, h3, p { margin-top: 0; }
 .empty-state { padding: 50px 0; color: var(--muted); text-align: center; }
 
 .story { display: grid; grid-template-columns: 1fr .9fr; gap: 9%; align-items: center; padding-top: 120px; padding-bottom: 122px; }
+.story h2 { line-height: 1.15; }
 .story-image { min-height: 480px; position: relative; overflow: hidden; background: var(--surface-card-media); }
 .story-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .72), transparent 58%); }
 .story-image img { width: 100%; height: 500px; display: block; object-fit: cover; filter: saturate(var(--photo-sat)); transition: transform .9s; }

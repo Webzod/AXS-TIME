@@ -64,5 +64,38 @@ window.AXS_PRODUCTS = [
     tag: "ESENCIAL",
     image: "https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=800&q=80",
     alt: "Lentes de sol clásicos"
+  },
+  {
+    id: "axs-amber",
+    name: "Amber Woods",
+    category: "perfume",
+    categoryLabel: "Perfumes · Amaderado",
+    description: "Aroma cálido con notas amaderadas para cada día.",
+    price: 65,
+    tag: "NUEVO",
+    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80",
+    alt: "Frasco de perfume"
+  },
+  {
+    id: "axs-bloom",
+    name: "Bloom Essence",
+    category: "perfume",
+    categoryLabel: "Perfumes · Floral",
+    description: "Una fragancia floral suave y elegante.",
+    price: 58,
+    tag: "ESENCIAL",
+    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+    alt: "Perfume de presentación elegante"
+  },
+  {
+    id: "axs-fresh",
+    name: "Fresh Aura",
+    category: "perfume",
+    categoryLabel: "Perfumes · Fresco",
+    description: "Notas frescas y ligeras para acompañarte siempre.",
+    price: 52,
+    tag: "SELECCIÓN AXS",
+    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80",
+    alt: "Frasco de fragancia"
   }
 ];
