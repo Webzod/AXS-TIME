@@ -22,8 +22,8 @@ function renderProducts() {
     return matchesFilter && matchesSearch;
   });
 
-  productGrid.innerHTML = visibleProducts.map((product, index) => `
-    <article class="product-card" style="animation-delay:${index * 55}ms">
+  productGrid.innerHTML = visibleProducts.map((product) => `
+    <article class="product-card reveal">
       <div class="product-image-wrap">
         <img src="${product.image}" alt="${product.alt}" loading="lazy">
         <span class="product-tag${product.tag === "SELECCIÓN AXS" ? " tag-gold" : ""}">${product.tag}</span>
@@ -40,6 +40,7 @@ function renderProducts() {
       </div>
     </article>
   `).join("");
+  window.AXS_OBSERVE_REVEALS(productGrid);
   document.querySelector("[data-empty-state]").hidden = visibleProducts.length > 0;
 }
 

@@ -198,7 +198,13 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
     }
   });
 }, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+function observeReveals(root = document) {
+  root.querySelectorAll(".reveal:not(.is-visible)").forEach((element) => revealObserver.observe(element));
+}
+
+window.AXS_OBSERVE_REVEALS = observeReveals;
+observeReveals();
 
 initThemeToggle();
 updateStoreHours();
