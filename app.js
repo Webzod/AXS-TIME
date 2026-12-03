@@ -158,7 +158,7 @@ document.querySelector("[data-cart-items]").addEventListener("click", (event) =>
   renderCart();
 });
 
-document.querySelector("[data-open-cart]").addEventListener("click", openCart);
+document.querySelectorAll("[data-open-cart]").forEach((button) => button.addEventListener("click", openCart));
 document.querySelectorAll("[data-close-cart]").forEach((button) => button.addEventListener("click", closeCart));
 backdrop.addEventListener("click", closeCart);
 document.addEventListener("keydown", (event) => {

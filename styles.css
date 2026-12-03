@@ -393,6 +393,7 @@ h1, h2, h3, p { margin-top: 0; }
 .floating-whatsapp { width: 58px; height: 58px; position: fixed; z-index: 15; right: 24px; bottom: 22px; display: grid; place-items: center; border: 1px solid var(--whatsapp-border); border-radius: 50%; background: var(--whatsapp-bg); color: var(--whatsapp-text); box-shadow: var(--whatsapp-shadow); transition: transform .2s, background-color .25s, color .25s; }
 .floating-whatsapp:hover { transform: translateY(-4px) scale(1.04); }
 .floating-whatsapp svg { width: 36px; height: 36px; }
+.mobile-bottom-nav { display: none; }
 
 .drawer-backdrop { position: fixed; z-index: 29; inset: 0; visibility: hidden; background: var(--backdrop); opacity: 0; transition: opacity .3s, visibility .3s; }
 .drawer-backdrop.is-open { visibility: visible; opacity: 1; }
@@ -449,6 +450,7 @@ h1, h2, h3, p { margin-top: 0; }
 }
 @media (max-width: 680px) {
   html { scroll-padding-top: 65px; }
+  body { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
   .announcement { min-height: 31px; gap: 8px; font-size: 7px; letter-spacing: .1em; }
   .announcement a { white-space: nowrap; }
   .site-header { height: 91px; gap: 10px; padding: 0 5%; }
@@ -456,14 +458,7 @@ h1, h2, h3, p { margin-top: 0; }
   .brand-logo { width: 128px; height: 54px; }
   .footer-logo { width: 122px; height: 52px; }
   .hours-status { max-width: 165px; overflow: hidden; font-size: 7px; text-overflow: ellipsis; }
-  .menu-toggle { width: 35px; height: 35px; display: flex; flex-direction: column; justify-content: center; gap: 6px; order: 3; padding: 6px; border: 0; background: transparent; cursor: pointer; }
-  .menu-toggle span { width: 21px; height: 1px; background: var(--text); transition: transform .2s; }
-  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
-  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
-  .primary-nav { position: absolute; top: 90px; right: 0; left: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; max-height: 0; overflow: hidden; margin: 0; padding: 0 5%; background: var(--surface-solid); transition: max-height .3s, padding .3s; }
-  .primary-nav.is-open { max-height: 260px; padding-top: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-  .primary-nav a { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
-  .primary-nav a:last-child { border-bottom: 0; }
+  .primary-nav { display: none; }
   .header-actions { gap: 6px; margin-left: auto; }
   .theme-toggle { min-height: 35px; padding: 0 8px; font-size: 9px; gap: 5px; }
   .theme-toggle span { display: none; }
@@ -528,13 +523,20 @@ h1, h2, h3, p { margin-top: 0; }
   .site-footer > p { grid-column: 1; grid-row: 2; }
   .footer-links { grid-column: 2; grid-row: 1 / 3; flex-direction: column; align-items: flex-end; gap: 12px; }
   .footer-bottom { grid-column: 1 / 3; }
-  .floating-whatsapp { width: 52px; height: 52px; right: 15px; bottom: 15px; }
+  .floating-whatsapp { width: 52px; height: 52px; right: 15px; bottom: calc(92px + env(safe-area-inset-bottom)); }
   .floating-whatsapp svg { width: 32px; height: 32px; }
+  .mobile-bottom-nav { position: fixed; z-index: 20; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); left: 12px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 7px; border: 1px solid var(--line); border-radius: 999px; background: rgba(15, 15, 17, .94); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .mobile-bottom-nav a, .mobile-bottom-nav button { min-width: 0; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px 2px; border: 0; border-radius: 20px; background: transparent; color: var(--text-subtle); font-size: 8px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .mobile-bottom-nav a[aria-current="page"] { background: var(--gold-tint-bg); color: var(--gold-text); }
+  .mobile-bottom-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 }
 @media (max-width: 370px) {
   .announcement { font-size: 6px; }
   .cart-trigger > span:nth-child(2) { display: none; }
   .filter-button span { display: none; }
+  .mobile-bottom-nav { right: 8px; left: 8px; gap: 1px; padding: 5px; }
+  .mobile-bottom-nav a, .mobile-bottom-nav button { min-height: 54px; padding-right: 1px; padding-left: 1px; font-size: 7px; }
+  .mobile-bottom-nav svg { width: 18px; height: 18px; }
   .product-info h3 { font-size: 14px; }
   .brand-logo { width: 114px; height: 48px; }
   .hours-status { max-width: 145px; }
