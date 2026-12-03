@@ -384,7 +384,12 @@ h1, h2, h3, p { margin-top: 0; }
 .site-footer > p { grid-column: 1; grid-row: 2; margin: 0; color: var(--text-subtle); font-size: 9px; }
 .footer-links { grid-column: 2 / 4; grid-row: 1; display: flex; justify-content: flex-end; gap: 27px; }
 .footer-links a { font-size: 10px; }
-.site-footer > small { grid-column: 1 / 4; padding-top: 15px; border-top: 1px solid var(--line); color: var(--text-faint); font-size: 8px; }
+.footer-bottom { grid-column: 1 / 4; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; padding-top: 15px; border-top: 1px solid var(--line); text-align: center; }
+.footer-bottom small { color: var(--text-faint); font-size: 8px; line-height: 1.6; }
+.footer-credit { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--text-faint); font-size: 9px; white-space: nowrap; }
+.footer-credit a { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; transition: opacity .2s; }
+.footer-credit a:hover { opacity: .78; }
+.footer-credit img { width: 14px; height: 14px; display: block; object-fit: contain; }
 .floating-whatsapp { width: 58px; height: 58px; position: fixed; z-index: 15; right: 24px; bottom: 22px; display: grid; place-items: center; border: 1px solid var(--whatsapp-border); border-radius: 50%; background: var(--whatsapp-bg); color: var(--whatsapp-text); box-shadow: var(--whatsapp-shadow); transition: transform .2s, background-color .25s, color .25s; }
 .floating-whatsapp:hover { transform: translateY(-4px) scale(1.04); }
 .floating-whatsapp svg { width: 36px; height: 36px; }
@@ -522,7 +527,7 @@ h1, h2, h3, p { margin-top: 0; }
   .footer-brand { grid-column: 1; grid-row: 1; }
   .site-footer > p { grid-column: 1; grid-row: 2; }
   .footer-links { grid-column: 2; grid-row: 1 / 3; flex-direction: column; align-items: flex-end; gap: 12px; }
-  .site-footer > small { grid-column: 1 / 3; line-height: 1.6; }
+  .footer-bottom { grid-column: 1 / 3; }
   .floating-whatsapp { width: 52px; height: 52px; right: 15px; bottom: 15px; }
   .floating-whatsapp svg { width: 32px; height: 32px; }
 }
